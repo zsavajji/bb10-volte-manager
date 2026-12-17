@@ -1,3 +1,4 @@
 /build/
 /app/assets/.assets.index
 .DS_Store
+/agent-memories/
