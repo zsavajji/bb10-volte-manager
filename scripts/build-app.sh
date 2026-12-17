@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds build/volte-domain.bar, the Cascades UI that swaps the dial-domain request files
+# Builds build/volte-manager.bar (plus a copy named with its version), the Cascades UI that swaps the dial-domain request files
 # with the root daemon: qmake in the 10.3.1 Native SDK image, packaged unsigned for the user
 # to install with Sachesi/DDPB.
 set -eu
@@ -27,8 +27,12 @@ docker run --rm -v "$ROOT:/src" -w /src "$IMAGE" bash -c '
 	(cd build/app && qmake -spec blackberry-armv7le-qcc CONFIG+=device ../../app/volte-domain.pro >/dev/null &&
 		make -j"$(nproc)" >/dev/null)
 	qcc -Vgcc_ntoarmv7le -O2 -o build/app/volte-newapp app/helper/volte-newapp.c
-	cd app && blackberry-nativepackager -package ../build/volte-domain.bar \
+	cd app && blackberry-nativepackager -package ../build/volte-manager.bar \
 		-buildIdFile ../build/app-buildid.txt bar-descriptor.xml -configuration Device-Release
 	rm -f assets/.assets.index
 '
-unzip -p "$ROOT/build/volte-domain.bar" META-INF/MANIFEST.MF | grep -E '^(Package-(Id|Version)|Entry-Point(-Type)?):'
+BAR=$ROOT/build/volte-manager.bar
+unzip -p "$BAR" META-INF/MANIFEST.MF | grep -E '^(Package-(Id|Version)|Entry-Point(-Type)?):'
+VERSION=$(unzip -p "$BAR" META-INF/MANIFEST.MF | sed -n 's/^Package-Version: *//p' | tr -d '\r')
+cp "$BAR" "$ROOT/build/volte-manager-$VERSION.bar"
+echo "build/volte-manager-$VERSION.bar"

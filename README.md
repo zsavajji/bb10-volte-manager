@@ -92,7 +92,7 @@ Needs Docker; the build runs in the BB10 10.3.1 Native SDK image
 
 ```sh
 ./scripts/build-app.sh
-# -> build/volte-domain.bar (armle-v7, unsigned)
+# -> build/volte-manager.bar and build/volte-manager-<version>.bar (armle-v7, unsigned)
 ```
 
 The script checks the QML with Qt 4.8's parser, builds with
