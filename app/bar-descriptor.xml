@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<qnx xmlns="http://www.qnx.com/schemas/application/1.0">
+    <id>com.zsavajji.voltedomain</id>
+    <name>VoLTE Manager</name>
+    <versionNumber>0.1.0</versionNumber>
+    <buildId>1</buildId>
+    <description>Switch the domain used in outgoing VoLTE calls.</description>
+    <author>zsavajji</author>
+
+    <initialWindow>
+        <autoOrients>false</autoOrients>
+        <aspectRatio>portrait</aspectRatio>
+        <systemChrome>none</systemChrome>
+    </initialWindow>
+
+    <configuration name="Device-Release">
+        <platformArchitecture>armle-v7</platformArchitecture>
+        <asset entryPointId="VoLTEDomain" path="../build/app/app/libvolte-domain.so" entry="true" type="Qnx/Elf">libvolte-domain.so</asset>
+        <asset path="../build/app/volte-newapp" type="Qnx/Elf">volte-newapp</asset>
+    </configuration>
+
+    <entryPoint id="VoLTEDomain">
+        <name>VoLTE Manager</name>
+        <entryPointType>Qnx/Cascades</entryPointType>
+    </entryPoint>
+
+    <asset path="assets">assets</asset>
+    <asset path="assets/images/icon-90.png">icon-90.png</asset>
+    <asset path="assets/images/icon-110.png">icon-110.png</asset>
+    <asset path="assets/images/icon-144.png">icon-144.png</asset>
+    <icon>
+        <image>icon-90.png</image>
+        <image>icon-110.png</image>
+        <image>icon-144.png</image>
+    </icon>
+
+    <permission system="true">run_native</permission>
+    <permission>access_shared</permission>
+    <env var="LD_LIBRARY_PATH" value="app/native/lib:/usr/lib/qt4/lib"/>
+</qnx>
